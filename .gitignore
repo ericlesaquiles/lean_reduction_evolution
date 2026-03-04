@@ -1,0 +1,6 @@
+/.lake
+.venv
+**/openevolve_output/
+**/__pycache__/
+**/svpchallenge/
+
