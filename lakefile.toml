@@ -1,0 +1,14 @@
+name = "lattice-reduction"
+version = "0.1.0"
+defaultTargets = ["lattice-reduction"]
+
+[[lean_lib]]
+name = "LatticeReduction"
+
+[[lean_exe]]
+name = "lattice-reduction"
+root = "Main"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
