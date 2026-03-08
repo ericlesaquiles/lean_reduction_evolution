@@ -49,7 +49,6 @@ def load_svpchallenge_and_randomize(n,
             "https://www.latticechallenge.org/svp-challenge/generator.php",
             data={"dimension": n, "seed": s, "sent": "True"},
         )
-        print(f"r: {r.text}")
         logging.info("%s %s" % (r.status_code, r.reason))
         fn = open(filename, "w")
         fn.write(r.text)
