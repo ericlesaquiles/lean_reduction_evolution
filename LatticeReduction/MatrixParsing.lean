@@ -22,9 +22,24 @@ def toMatrix (data : List (List Int)) (m n : Nat)
 
 -- 4. Put it all together in IO
 def loadMatrix (path : String) (m n : Nat) : IO (Matrix (Fin m) (Fin n) Int) := do
-  let contents ← IO.FS.readFile path
-  let data := parseMatrix contents
-  return toMatrix data m n
+  try
+    let contents ← IO.FS.readFile path
+    let data := parseMatrix contents
+    return toMatrix data m n
+  catch e =>
+    throw (IO.userError s!"Error loading matrix from {path}: {e}")
+
+--def dumpMatrix (m : Matrix (Fin m) (Fin n) Int) : IO Unit := do
+/-- Write a `Matrix (Fin m) (Fin n) Int` to a file.
+    Each row is written on its own line, with elements separated by spaces. -/
+def writeMatrixToFile {m n : ℕ} (matrix : Matrix (Fin m) (Fin n) Int) (fileName : String) : IO Unit := do
+  let handle ← IO.FS.Handle.mk fileName IO.FS.Mode.write
+  for i in List.finRange m do
+    let row := List.finRange n |>.map (fun j => toString (matrix i j))
+    handle.putStrLn (" ".intercalate row)
+  handle.flush
+
+
 
 instance {n : ℕ} : ToString (Matrix (Fin n) (Fin n) Int) where
   toString m :=
